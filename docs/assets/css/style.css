@@ -61,8 +61,8 @@ img { display: block; max-width: 100%; }
 .grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 20px; }
 .carte { display: flex; flex-direction: column; height: 100%; background: var(--carte); border: 1px solid var(--trait); border-radius: 22px; overflow: hidden; text-decoration: none; transition: border-color .2s, transform .2s; }
 .carte:hover { border-color: var(--encre); transform: translateY(-4px); }
-.vue { display: block; aspect-ratio: 8 / 5; border-bottom: 1px solid var(--trait); }
-.vue img { width: 100%; height: 100%; object-fit: cover; }
+.vue { position: relative; overflow: hidden; display: block; aspect-ratio: 8 / 5; border-bottom: 1px solid var(--trait); }
+.vue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vue .dessin, .vue:has(.a-venir), .a-venir { background: linear-gradient(#15161b0f 1px, #0000 1px) 0 -1px / 28px 28px, linear-gradient(90deg, #15161b0f 1px, #0000 1px) -1px 0 / 28px 28px, var(--carte); }
 .vue .dessin { object-fit: contain; }
 .carte .texte { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 28px; }
@@ -110,6 +110,15 @@ img { display: block; max-width: 100%; }
 .fiche dt { font: 14px/1.5 "Space Mono", ui-monospace, monospace; color: #b4b7bf; }
 .fiche dd { margin: 4px 0 0; font-size: 20px; line-height: 1.35; }
 
+/* photo_entiere: true dans l'en-tête : image montrée sans être coupée (rendus 3D, schémas) */
+.entiere { position: relative; background: var(--fond); }
+.entiere img { position: absolute; inset: 0; object-fit: contain; object-position: center; padding: 14px; }
+
+/* photo_verticale: true dans l'en-tête : cadre plus haut pour une photo prise en hauteur */
+.couverture.verticale { aspect-ratio: 4 / 3; max-width: 860px; }
+.verticale img { object-position: 50% 55%; }
+.vue.verticale img { object-position: 50% 42%; }
+
 /* ---------- Document : sommaire et texte ---------- */
 .document { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px 80px; align-items: start; }
 .document > .prose { grid-column: 2; }
@@ -139,6 +148,7 @@ img { display: block; max-width: 100%; }
 .prose .a-venir { border: 1px dashed #b4b7bf; border-radius: 18px; min-height: 150px; height: auto; max-width: 760px; }
 .prose .a-venir + br, .prose .a-venir + .a-venir { margin-top: 12px; }
 .defile { overflow-x: auto; }
+td code:not(.exemple) { white-space: nowrap; }
 table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.45; }
 th, td { padding: 12px 20px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--trait); }
 th { font: 14px/1.5 "Space Mono", ui-monospace, monospace; color: var(--gris); border-color: var(--encre); }
@@ -190,5 +200,6 @@ pre code { font-size: 1em; overflow-wrap: normal; }
   .fiche { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
   .fiche dd { font-size: 17px; }
   table { font-size: 15px; } th, td { padding-right: 12px; }
+  .schema { overflow-x: auto; } .schema svg { min-width: 720px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .carte { transition: none; } }

@@ -5,7 +5,7 @@
 {% for p in projets %}
   <li data-cat="{{ p.categories | join: '|' | escape }}">
     <a class="carte" href="{{ p.url | relative_url }}">
-      <span class="vue">{% if p.photo %}<img src="{{ p.url | append: p.photo | relative_url }}" alt="">{% else %}<span class="a-venir"><b>Photo à venir</b></span>{% endif %}</span>
+      <span class="vue{% if p.photo_entiere %} entiere{% endif %}{% if p.photo_verticale %} verticale{% endif %}">{% if p.photo %}<img src="{{ p.url | append: p.photo | relative_url }}" alt="">{% else %}<span class="a-venir"><b>Photo à venir</b></span>{% endif %}</span>
       <span class="texte">
         <span class="infos">{{ p.categories | join: " · " }}</span>
         <strong>{{ p.title }}</strong>

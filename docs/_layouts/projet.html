@@ -6,7 +6,7 @@ layout: default
   <h1>{{ page.title }}</h1>
   <p class="chapo">{{ page.resume }}</p>
 </section>
-<div class="couverture">{% if page.photo %}<img src="{{ page.url | append: page.photo | relative_url }}" alt="{{ page.photo_description | default: page.title | escape }}">{% else %}<span class="a-venir"><b>Photo à venir</b></span>{% endif %}</div>
+<div class="couverture{% if page.photo_entiere %} entiere{% endif %}{% if page.photo_verticale %} verticale{% endif %}">{% if page.photo %}<img src="{{ page.url | append: page.photo | relative_url }}" alt="{{ page.photo_description | default: page.title | escape }}">{% else %}<span class="a-venir"><b>Photo à venir</b></span>{% endif %}</div>
 
 {% if page.faits %}<section class="bande nuit serre">
   <dl class="fiche">{% for f in page.faits %}
