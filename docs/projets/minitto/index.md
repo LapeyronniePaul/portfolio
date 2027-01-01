@@ -1,41 +1,20 @@
 ---
+layout: projet
 title: Minitto
-parent: Projets
-nav_order: 1
----
-
-# Minitto
-{: .no_toc }
-
-> Un petit robot marcheur à **ventouses** et à **« fulguro-poings »**, piloté en Bluetooth depuis un smartphone. Vainqueur du **combat de sumo** et du **tir à la corde** aux Ottolympiades.
-
-<img class="illustration" src="{{ '/assets/images/Minitto.png' | relative_url }}" alt="Minitto, le robot marcheur à ventouses">
-
-<!--
-📷 PHOTO 1 (facultative, pour remplacer l’image du dessus si tu en as une meilleure) :
-Minitto de face, posé sur un fond neutre (feuille blanche ou table claire), bien éclairé,
-bras (poings) visibles des deux côtés et pieds-ventouses visibles. Prise légèrement en contre-plongée
-pour lui donner un air « de combattant ».
--->
-
-| | |
-|---|---|
-| **Statut** | Terminé |
-| **Type** | Robot marcheur bipède |
-| **Cerveau** | XIAO ESP32-C3 |
-| **Pilotage** | Bluetooth Low Energy, application RemoteXY (15 m testés) |
-| **Taille** | 15 × 15 × 12 cm |
-| **Fabrication** | Impression 3D (PLA + TPU), Bambu Lab A1 mini |
-| **Base de départ** | Otto DIY, version « Otto-MKS » du Makerspace d’Amiens |
-| **Réalisation** | Seul, en environ un mois |
-
-<details open markdown="block">
-  <summary>Sommaire</summary>
-  {: .text-delta }
-1. TOC
-{:toc}
-</details>
-
+resume: Un petit robot marcheur à ventouses et à « fulguro-poings », piloté depuis un smartphone. Vainqueur du combat de sumo et du tir à la corde aux Ottolympiades.
+photo: minitto-victoire.jpg
+photo_description: Minitto entre ses deux trophées, premier au sumo et premier au tir à la corde
+categories: [Robotique, Impression 3D]
+ordre: 1
+faits:
+  Statut: Terminé
+  Type: Robot marcheur bipède
+  Cerveau: XIAO ESP32-C3
+  Pilotage: Bluetooth Low Energy, RemoteXY
+  Taille: 15 × 15 × 12 cm
+  Fabrication: Impression 3D, PLA et TPU
+  Base de départ: Otto DIY, version Otto-MKS
+  Réalisation: Seul, en environ un mois
 ---
 
 # Partie 1 : Minitto en bref
@@ -54,7 +33,7 @@ Minitto en plein combat de sumo : un adversaire à côté de lui, un poing qui v
 (bras tendu). Si tu as une photo ou une capture de vidéo de la compétition, c’est idéal.
 Sinon, refais la scène avec un autre robot ou un objet.
 
-![Minitto en plein combat de sumo]({{ '/assets/images/minitto/combat-sumo.jpg' | relative_url }})
+![Minitto en plein combat de sumo](combat-sumo.jpg)
 -->
 
 ## D’où vient Minitto ?
@@ -86,7 +65,7 @@ Minitto et un Otto « standard » côte à côte (un camarade en a sûrement un)
 sur la même table pour qu’on voie la différence de taille. Si tu n’en as pas,
 fais plutôt une capture OnShape de la version d’origine et de la tienne, côte à côte.
 
-![Minitto à côté d’un Otto standard]({{ '/assets/images/minitto/comparaison-otto.jpg' | relative_url }})
+![Minitto à côté d’un Otto standard](comparaison-otto.jpg)
 -->
 
 ## Trois idées clés
@@ -101,7 +80,7 @@ Elles ont aussi servi pour le **tir à la corde** : Minitto ne peut pas être ti
 
 Pour le sumo, je voulais une arme. L’idée m’est venue en pensant à **Goldorak** et à son **fulguro-poing**. Les poings de Minitto sont lancés par un **élastique tendu** et déclenchés à distance par un petit servo. Les autres robots poussaient doucement ou soulevaient ; Minitto envoie un **choc** qui projette l’adversaire hors du ring, **tout en restant collé au sol**.
 
-![Le fulguro-poing de Minitto]({{ '/assets/images/fulguro_poing.png' | relative_url }})
+![Le fulguro-poing de Minitto](fulguro_poing.png)
 
 ### 3. Une marche en deux modes
 
@@ -115,16 +94,10 @@ Pour le sumo, je voulais une arme. L’idée m’est venue en pensant à **Goldo
 | Combat de sumo | **1er** |
 | Tir à la corde | **1er** (seul contre les 15 équipes de ma promotion) |
 | Course de vitesse | 15e |
+| Évitement d’obstacles | Pas participé (départ manqué) |
 
-<!--
-⚠️ À CONFIRMER avant de publier : l’évitement d’obstacles.
-Tu m’as dit à la fois que tu avais fini 3e (en pilotant à la main) et que tu n’avais pas participé
-car tu avais raté le départ. Si tu as vraiment participé, ajoute cette ligne dans le tableau :
-| Évitement d’obstacles | 3e (pilotage manuel) |
-Sinon, ne mets rien.
--->
 
-![Minitto victorieux]({{ '/assets/images/image_minitti_victoire.png' | relative_url }})
+![Minitto victorieux](image_minitti_victoire.png)
 
 *Une fois la victoire acquise, Minitto fait le show : haka, accroupissement, saut. Juste pour le plaisir.*
 
@@ -161,7 +134,7 @@ avec des icônes : téléphone, puce, 6 servos, 2 pompes, 2 ventouses, buzzer.
 Le modèle OnShape fourni par l’école a été retravaillé pièce par pièce :
 
 - **Jambes et tête raccourcies** : le centre de gravité descend, le robot est plus stable et plus difficile à renverser.
-- **Ventouses dans les pieds**, avec un tube souple qui les relie aux pompes fixées sous les pieds.
+- **Ventouses dans les pieds**, reliées aux pompes par un tube souple.
 - **Deux bras à élastique** (les fulguro-poings), avec un verrou à servo.
 - **Une antenne** pour contrôler le robot à plus longue distance.
 
@@ -170,13 +143,13 @@ Le modèle OnShape fourni par l’école a été retravaillé pièce par pièce 
 Deux captures OnShape côte à côte : la jambe/tête d’origine et ta version raccourcie,
 avec une flèche ou une ligne horizontale montrant le centre de gravité abaissé.
 
-![Raccourcissement des jambes et de la tête]({{ '/assets/images/minitto/cao-jambes.png' | relative_url }})
+![Raccourcissement des jambes et de la tête](cao-jambes.png)
 
 📷 PHOTO 5 (pied) :
 Un pied de Minitto vu de dessous : la ventouse, le tube souple et la mini-pompe.
 Annote (flèches) « ventouse », « tube », « pompe » avec n’importe quel éditeur d’image.
 
-![Pied à ventouse]({{ '/assets/images/minitto/pied-ventouse.jpg' | relative_url }})
+![Pied à ventouse](pied-ventouse.jpg)
 -->
 
 ### Impression
@@ -195,7 +168,7 @@ Toutes les pièces imprimées étalées sur une table (démonter le robot ou pho
 les pièces avant l’assemblage), PLA d’un côté et TPU de l’autre si possible.
 Ajoute une légende « PLA » / « TPU ».
 
-![Pièces imprimées de Minitto]({{ '/assets/images/minitto/pieces-imprimees.jpg' | relative_url }})
+![Pièces imprimées de Minitto](pieces-imprimees.jpg)
 -->
 
 ### Les poings
@@ -232,10 +205,10 @@ void coup_poing() {
 }
 ```
 
-![Coupe du poing, système d’amortissement](/assets/images/vue_de_coupe_du_poing_1.png)
+![Coupe du poing, système d’amortissement](vue_de_coupe_du_poing_1.png)
 *Le système d’amortissement (« airbag »), en rouge, imprimé en TPU.*
 
-![Coupe du poing, système de libération](/assets/images/vue_en_coupe_du_poing_2.png)
+![Coupe du poing, système de libération](vue_en_coupe_du_poing_2.png)
 *Le système de libération du poing, en blanc.*
 
 <!--
@@ -281,10 +254,6 @@ Servos et pompes partagent la **même alimentation**.
 | Ultrasons (trig / echo) | `trig_pin` / `echo_pin` | D2 / D1 |
 
 <!--
-Si une seule attribution te paraît fausse après vérification sur le robot,
-corrige directement ce tableau (les commentaires du code se contredisaient
-sur le « gauche/droite » des bras et des pompes).
-
 📷 PHOTO 9 :
 La carte vue de dessus avec le XIAO et l’antenne, avec des annotations (flèches) :
 « XIAO ESP32-C3 », « régulateur 5 V », « sorties servos », « sorties pompes », « antenne ».
@@ -363,12 +332,8 @@ L’application RemoteXY propose :
 Une capture d’écran de l’application RemoteXY sur ton téléphone, avec le joystick,
 le sélecteur et les deux boutons. Si possible, ajoute des flèches avec une légende.
 
-![Interface RemoteXY]({{ '/assets/images/minitto/interface-remotexy.png' | relative_url }})
+![Interface RemoteXY](interface-remotexy.png)
 
-⚠️ À VÉRIFIER : dans le fichier .ino que tu m’as envoyé, les sons (musique, « pet »)
-et les animations (saut) ne sont pas reliés au sélecteur dans le `loop` actuel (seuls le haka,
-l’accroupissement, les poings et les pompes le sont). Si ta version de compétition avait
-d’autres positions, modifie le tableau.
 -->
 
 ## La marche
@@ -468,8 +433,5 @@ Une photo d’une pièce cassée d’un de tes premiers prototypes à côté de 
 - 📘 [Otto-MKS, Makerspace d’Amiens](https://doc.makerspace-amiens.fr/workshops/otto-mks/) : tutoriels, carte électronique et modèle 3D d’origine, publics sur le GitHub du Makerspace.
 - 🤖 Projet d’origine : **Otto DIY**.
 
-[Carte électronique]({{ '/journal/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
-[Code du firmware]({{ '/journal/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
-[Fichiers d’impression]({{ '/projets/minitto/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
 
-[Revenir en arrière]({{ '/projets/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
+<!-- À ajouter : les liens vers la carte électronique, le code et les fichiers d’impression. -->

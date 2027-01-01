@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<section class="titre-page">
+  <p class="infos">{{ page.name | slice: 0, 10 | date: "%d/%m/%Y" }}</p>
+  <h1>{{ page.title }}</h1>
+</section>
+<div class="bande blanc document">
+  <p class="sommaire"><a href="{{ '/journal/' | relative_url }}">Tout le journal</a></p>
+  <article class="prose carnet">
+{{ content }}
+  </article>
+</div>

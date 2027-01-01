@@ -1,40 +1,13 @@
 ---
+layout: projet
 title: Pion Dame
-parent: Projets
-nav_order: 1
+resume: Une pièce d'échecs mécanique qui se déploie toute seule en dame quand on la pose sur du métal.
+categories: [Mécanique]
+ordre: 3
+faits:
+  Statut: En pause
 ---
 
-# Pion Dame
-{: .no_toc }
- 
-> Robot de combat sumo à base d'ESP32, piloté en Bluetooth depuis un smartphone, capable de marcher sur deux jambes s'accrocher grâce à des ventouses.
+La présentation complète de ce projet arrive bientôt.
 
-<img class="illustration" src="{{ '/assets/images/image_provisoire_projet.svg' | relative_url }}" alt="Minitto">
-
-## Présentation
-
-## Fonctionnalités
-
-## Matériel
-
-| Élément | Détail |
-|---------|--------|
-| Microcontrôleur | ESP32-C3 |
-
-## Logiciel
-
-## Difficultés rencontrées
-
-## État d'avancement
-
-### **Statut :** terminé
-
-## Fichiers
-
-[Carte_éléctrique]({{ '/projets/Pion Dame/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
-
-[code_du_firmare]({{ '/projets/Pion Dame/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
-
-[fichiers_d'impressions]({{ '/projets/Pion Dame/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
-## .
-[Revenir_en_arrière]({{ '/projets/' | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
+<!-- PHOTO À AJOUTER : la pièce fermée, puis déployée en dame, sous le même angle -->

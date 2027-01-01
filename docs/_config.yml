@@ -1,23 +1,30 @@
-# ====== À MODIFIER ======
-# Remplace TON-PSEUDO par ton pseudo GitHub.
-# Si ton repo ne s'appelle pas "portfolio", remplace aussi "/portfolio" dans baseurl.
-title: Mon portfolio
+# ====== RÉGLAGES DU SITE ======
+title: Paul Lapeyronnie
+prenom: Paul
+nom: Lapeyronnie
 description: Mes projets de robotique, d'électronique embarquée et de programmation
-url: "https://TON-PSEUDO.github.io"
-baseurl: "/portfolio"
-# ========================
+url: "https://lapeyronniepaul.github.io"
+baseurl: "/portfolio"      # le nom du dépôt GitHub, précédé de /
+lang: fr
 
-remote_theme: just-the-docs/just-the-docs
-plugins:
-  - jekyll-remote-theme
+# Coordonnées affichées en bas de chaque page (supprime une ligne pour la masquer)
+emails:
+  - Paul.lapeyronnie@gmail.com
+  - paul.lapeyronnie@etu.unilasalle.fr
+github: LapeyronniePaul
+linkedin_nom: Paul Lapeyronnie
+linkedin:                  # colle ici l'adresse complète de ton profil
+cv: /assets/images/CV-LAPEYRONNIE-Paul.pdf
 
-search_enabled: true
-heading_anchors: true
-aux_links:
-  "Mon GitHub":
-    - "https://github.com/TON-PSEUDO"
-footer_content: "Mon portfolio"
+# Quand une photo citée dans un projet n'existe pas encore :
+# false : rien ne s'affiche. true : un cadre « Photo à venir » montre ce qui manque.
+photos_a_venir: false
+# ==============================
 
+markdown: kramdown
+kramdown:
+  input: GFM
 exclude:
   - Gemfile
   - Gemfile.lock
+  - vendor

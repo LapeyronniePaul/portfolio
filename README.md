@@ -1,56 +1,52 @@
 # Mon portfolio
 
-Site : <https://LapeyronniePaul.github.io/portfolio/>
+Site : <https://lapeyronniepaul.github.io/portfolio/>
 
-Portfolio et journal de bord de mes projets de robotique, d'électronique embarquée et de programmation. Construit avec Jekyll et le thème Just the Docs. Aucun programme à installer : tout se modifie en Markdown, directement sur GitHub ou dans VS Code.
+Mes projets de robotique, d'électronique embarquée et de programmation, avec un journal de bord. Le site est construit par GitHub Pages avec Jekyll. Aucun programme à installer : tout s'écrit en Markdown, dans VS Code ou sur GitHub.
 
-## Structure
+## Ajouter un projet
 
-```
-docs/
-├── _config.yml            réglages du site (titre, pseudo...)
-├── index.md               page d'accueil (présentation + CV)
-├── journal.md             journal de bord (tableau)
-├── assets/
-│   ├── CV.pdf             ton CV (à ajouter)
-│   └── images/            images des projets
-└── projets/
-    ├── index.md           galerie d'images cliquables
-    └── minitto/index.md   page du projet Minitto
-```
+1. Dans `docs/projets/`, duplique le dossier `_modele` et renomme la copie, par exemple `catapulte` (sans espace ni accent).
+2. Ouvre `index.md` dans ce nouveau dossier. Remplis l'en-tête entre les deux lignes `---`, puis remplace les textes.
+3. Dépose tes photos **dans ce même dossier**, avec les noms utilisés dans le texte : `photo-principale.jpg`, `photo-1.jpg`...
 
-## Mise en ligne (une seule fois)
+C'est tout. La carte sur l'accueil, la page Projets, le sommaire et le lien « Projet suivant » se créent seuls. À partir de six projets, des boutons de tri par catégorie apparaissent.
 
-1. Crée un repo **public** nommé `portfolio` sur GitHub.
-2. Envoie-y le **contenu** de ce dossier (pas le dossier lui-même).
-3. Remplace `LapeyronniePaul` dans `docs/_config.yml`, `docs/index.md` et ce README.
-4. *Settings → Pages → Deploy from a branch → `main` / `/docs` → Save*.
-5. Ajoute ton CV : `docs/assets/CV.pdf` (nom exact, avec les majuscules).
-6. Remplace `docs/assets/images/minitto.svg` par une photo de ton robot (voir plus bas).
+| Ligne de l'en-tête | Rôle |
+| --- | --- |
+| `title`, `resume` | Nom et phrase de présentation |
+| `photo` | Grande photo, aussi utilisée sur la carte |
+| `categories` | Entre crochets, séparées par des virgules |
+| `ordre` | 1 = affiché en premier |
+| `faits` | Chiffres clés du bandeau noir : une ligne `Nom: valeur` chacun |
 
-## Ajouter un projet (sans programme)
+Si un texte de l'en-tête contient « : », mets-le entre guillemets droits `"..."`.
 
-1. Copie le dossier `docs/projets/minitto/` en le renommant (ex. `docs/projets/dobo/`). Sur GitHub : ouvre `docs/projets/minitto/index.md`, copie son contenu, puis *Add file → Create new file* avec le nom `docs/projets/dobo/index.md` et colle.
-2. Dans ce nouveau fichier, change le `title`, le `nav_order` (2, 3...) et tout le contenu.
-3. Ajoute l'image du projet dans `docs/assets/images/` (ex. `dobo.jpg`).
-4. Dans `docs/projets/index.md`, copie le bloc `<a class="carte"> ... </a>` de Minitto, colle-le en dessous et change le lien, l'image, le titre et le résumé.
-5. Mets les fichiers du projet (code, PDF, schémas) dans le dossier du projet et lie-les dans la section « Fichiers ».
+## Ajouter une photo plus tard
+
+Dépose le fichier dans le dossier du projet, avec le nom écrit dans la page : elle s'affiche toute seule. Tant qu'elle manque, rien ne s'affiche dans le texte. Pour voir ce qui manque, mets `photos_a_venir: true` dans `docs/_config.yml`.
+
+Les majuscules comptent : `Photo-1.JPG` n'est pas `photo-1.jpg`. Vise moins de 1 Mo par photo.
 
 ## Ajouter une entrée au journal
 
-Ouvre `docs/journal.md` et ajoute une ligne **juste sous** `|------|-------|--------|` :
+Copie `docs/journal/_modele/2026-12-31.md` dans `docs/journal/` et donne-lui la date du jour, au format `AAAA-MM-JJ.md`. La liste se met à jour seule.
 
-```
-| 18/10/2026 | Titre de ce que j'ai fait | Résumé en une ou deux phrases. |
-```
+## Modifier le reste
 
-## Remplacer l'image de Minitto
+| Ce que tu veux changer | Fichier |
+| --- | --- |
+| Nom, e-mails, GitHub, LinkedIn, CV | `docs/_config.yml` |
+| Accroche, « À propos », centres d'intérêt | `docs/index.md` |
+| Boîte à idées | `docs/projets/index.md` |
+| Couleurs et mise en page | `docs/assets/css/style.css` |
+| Structure des pages | `docs/_layouts/` |
 
-1. Prends une photo (JPG, idéalement moins de 1 Mo).
-2. Envoie-la dans `docs/assets/images/` sous le nom `minitto.jpg`.
-3. Dans `docs/projets/index.md` et `docs/projets/minitto/index.md`, remplace `minitto.svg` par `minitto.jpg`.
+## Mise en ligne
 
-## Prévisualiser en local (optionnel, nécessite Ruby)
+Le site se met à jour environ une minute après chaque envoi (*push*) sur la branche `main`. Réglage : *Settings > Pages > Deploy from a branch > `main` / `/docs`*.
+
+## Prévisualiser sur ton ordinateur (optionnel, nécessite Ruby)
 
 ```bash
 cd docs

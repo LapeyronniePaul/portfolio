@@ -1,0 +1,17 @@
+{% assign projets = site.pages | where: "layout", "projet" | sort: "ordre", "last" %}
+{% assign toutes = "" | split: "" %}{% for p in projets %}{% for c in p.categories %}{% assign toutes = toutes | push: c %}{% endfor %}{% endfor %}{% assign toutes = toutes | uniq %}
+{% if projets.size > 5 and toutes.size > 1 %}<div id="tri" role="group" aria-label="Trier par catégorie"><button type="button" aria-pressed="true">Tous</button>{% for c in toutes %}<button type="button" aria-pressed="false">{{ c }}</button>{% endfor %}</div>{% endif %}
+<ul class="grille">
+{% for p in projets %}
+  <li data-cat="{{ p.categories | join: '|' | escape }}">
+    <a class="carte" href="{{ p.url | relative_url }}">
+      <span class="vue">{% if p.photo %}<img src="{{ p.url | append: p.photo | relative_url }}" alt="">{% else %}<span class="a-venir"><b>Photo à venir</b></span>{% endif %}</span>
+      <span class="texte">
+        <span class="infos">{{ p.categories | join: " · " }}</span>
+        <strong>{{ p.title }}</strong>
+        <span>{{ p.resume }}</span>
+      </span>
+    </a>
+  </li>
+{% endfor %}
+</ul>

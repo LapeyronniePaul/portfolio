@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<section class="titre-page">
+  <p class="infos">{{ page.categories | join: " · " }}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="chapo">{{ page.resume }}</p>
+</section>
+<div class="couverture">{% if page.photo %}<img src="{{ page.url | append: page.photo | relative_url }}" alt="{{ page.photo_description | default: page.title | escape }}">{% else %}<span class="a-venir"><b>Photo à venir</b></span>{% endif %}</div>
+
+{% if page.faits %}<section class="bande nuit serre">
+  <dl class="fiche">{% for f in page.faits %}
+    <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}
+  </dl>
+</section>{% endif %}
+
+<div class="bande blanc document">
+  <details class="sommaire" open><summary>Sommaire</summary><nav aria-label="Sommaire de la page"></nav></details>
+  <article class="prose">
+{{ content }}
+  </article>
+</div>
+
+{% assign projets = site.pages | where: "layout", "projet" | sort: "ordre", "last" %}
+{% assign suivant = projets[0] %}{% for p in projets %}{% if p.url == page.url %}{% unless forloop.last %}{% assign n = forloop.index %}{% assign suivant = projets[n] %}{% endunless %}{% endif %}{% endfor %}
+<section class="bande fin">
+  {% if suivant.url != page.url %}<a class="suivant" href="{{ suivant.url | relative_url }}"><span class="infos">Projet suivant</span><strong>{{ suivant.title }}</strong><span>{{ suivant.resume }}</span></a>{% endif %}
+  <a href="{{ '/projets/' | relative_url }}">Tous les projets</a>
+</section>

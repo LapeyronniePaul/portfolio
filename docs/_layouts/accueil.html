@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<section class="ouverture">
+  <div>
+    <h1><span>{{ site.prenom }}</span> <span class="famille">{{ site.nom }}</span></h1>
+    <p class="chapo">{{ page.accroche }}</p>
+    <div class="boutons">
+      <a class="plein" href="#projets">Voir mes projets</a>
+      {% if site.cv %}<a href="{{ site.cv | relative_url }}">Télécharger mon CV</a>{% endif %}
+    </div>
+  </div>
+  <img src="{{ '/assets/images/eclate.svg' | relative_url }}" alt="Dessin d'un objet électronique éclaté : façade, carte et boîtier" width="590" height="640">
+</section>
+
+<section class="bande blanc" id="projets">
+  <div class="tete"><h2>Mes projets</h2><a href="{{ '/projets/' | relative_url }}">Projets et idées à venir</a></div>
+  {% include cartes.html %}
+</section>
+
+<section class="bande nuit deux">
+  <h2>À propos</h2>
+  <div class="prose">{{ content }}</div>
+</section>
+
+{% if page.interets %}<section class="bande">
+  <h2>Ce qui m'anime</h2>
+  <div class="interets">{% for i in page.interets %}
+    <div><h3>{{ i.titre }}</h3>{{ i.texte | markdownify }}</div>{% endfor %}
+  </div>
+</section>{% endif %}
+
+{% assign entrees = site.pages | where: "layout", "journal" | sort: "url" | reverse %}
+<section class="bande blanc deux">
+  <div><h2>Journal de bord</h2><p class="sous">Mes avancées, mes erreurs et mes réussites, au jour le jour.</p></div>
+  <div>{% include entrees.html limite=3 %}<p class="suite"><a href="{{ '/journal/' | relative_url }}">Tout le journal</a></p></div>
+</section>
