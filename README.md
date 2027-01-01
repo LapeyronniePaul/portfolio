@@ -16,6 +16,8 @@ C'est tout. La carte sur l'accueil, la page Projets, le sommaire et le lien « P
 | --- | --- |
 | `title`, `resume` | Nom et phrase de présentation |
 | `photo` | Grande photo, aussi utilisée sur la carte |
+| `photo_verticale: true` | À ajouter si la grande photo est prise en hauteur |
+| `photo_entiere: true` | À ajouter pour montrer l'image sans la couper (rendu 3D, schéma) |
 | `categories` | Entre crochets, séparées par des virgules |
 | `ordre` | 1 = affiché en premier |
 | `faits` | Chiffres clés du bandeau noir : une ligne `Nom: valeur` chacun |

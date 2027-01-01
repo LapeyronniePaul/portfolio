@@ -35,40 +35,64 @@ Ce qui marche aujourd'hui, les résultats, ce dont tu es fier.
 
 # Partie 2 : comment ça marche
 
-Cette partie s'adresse à ceux qui veulent comprendre la conception.
+Cette partie s'adresse à des professionnels du domaine. Utilise les termes exacts, donne des valeurs avec leurs unités et justifie tes choix. Supprime les sections qui ne concernent pas le projet.
 
-## Vue d'ensemble
+## Cahier des charges
 
-Les grands blocs et la façon dont ils communiquent.
+| Exigence | Valeur visée | Valeur obtenue |
+|---|---|---|
+| Masse, vitesse, précision, autonomie | Avec l'unité | Mesurée, avec la méthode |
+
+## Architecture
+
+Les sous-systèmes, leurs interfaces (bus, protocoles, tensions, liaisons mécaniques) et le trajet des données ou de l'énergie. Un schéma-bloc aide beaucoup.
 
 ## Mécanique
 
-![Une étape de la fabrication](photo-2.jpg)
-*La légende de la photo.*
+Matériaux, procédés, jeux et tolérances, transmission, efforts. Explique les dimensionnements importants, avec le calcul.
+
+![Vue en coupe ou éclatée du mécanisme](photo-2.jpg)
+*Ce que la vue montre, avec les cotes utiles.*
 
 ## Électronique
 
-| Élément | Détail |
-|---|---|
-| Microcontrôleur | Modèle |
-| Alimentation | Tension, batterie |
+| Élément | Référence | Rôle et raison du choix |
+|---|---|---|
+| Microcontrôleur | Référence exacte | Pourquoi celui-ci |
+| Alimentation | Tension, courant maximal | Bilan de consommation |
+
+Ajoute le schéma, le brochage et les choix de routage.
 
 ## Logiciel
 
+Langage, bibliothèques et versions, organisation du code, boucle principale et périodes, machine à états, structures de données, algorithmes.
+
+Montre un ou plusieurs extraits courts du vrai code, sans mot de passe. Avant chacun, dis quel problème il résout. Après, explique les points délicats.
+
 ```cpp
-// Un extrait de code utile, sans mot de passe
+// Fichier et fonction d'où vient l'extrait
 ```
+
+## Choix techniques
+
+| Choix retenu | Autre solution étudiée | Raison |
+|---|---|---|
+| Solution | Solution écartée | Critère, mesure ou contrainte |
+
+## Essais et mesures
+
+Le protocole, les conditions, les résultats chiffrés et l'écart avec le cahier des charges.
 
 ## Difficultés rencontrées
 
-Un problème, sa cause, ta solution.
+Pour chacune : le symptôme, le diagnostic, la cause, la correction et la façon dont tu l'as vérifiée.
 
-## Ce que j'améliorerais
+## Limites et améliorations
 
-- Une piste
-- Une autre piste
+- Une limite connue, et la piste pour la lever
+- Une autre limite
 
 ## Fichiers
 
-- Lien vers le code
-- Lien vers les fichiers 3D
+- Lien vers le code, avec les étapes pour le compiler
+- Lien vers les fichiers de CAO ou de carte électronique
